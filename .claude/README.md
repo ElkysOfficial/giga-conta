@@ -46,6 +46,7 @@ Na dúvida entre dois níveis, vale o mais alto. Pedir "CCMA completo" força o 
     ├── navegacao-web/         rotas, menus e arquitetura de informação
     ├── performance-web/       LCP, Core Web Vitals, bundle e build
     ├── web-3d/                3D e WebGL
+    ├── modelagem-de-banco/    obrigatória ao criar tabela: modelo estrutural e três níveis
     ├── (modelagem de banco e design, de terceiros: ver abaixo)
     └── (específicas do projeto, quando houver)
 

@@ -94,7 +94,18 @@ O objetivo **não é produzir mais código**. É produzir a menor alteração se
 - `navegacao-web`, `performance-web`, `web-3d`: rota e navegação, build e performance, 3D.
 - `seo-audit` (de `coreyhaines31/marketingskills`, MIT, ver `ORIGEM-ELKYS.md`): páginas públicas e site (`elkys-website`, landing pages): indexação, canonical, título, hreflang, conteúdo. Use junto de `performance-web` (peso e Core Web Vitals) e `navegacao-web` (rotas e links), que mandam no código; a `seo-audit` só diagnostica. É leitura: nada de crawler nem tráfego contra produção sem autorização do dono e o protocolo da `varredura-de-seguranca` (seção 7). Não se aplica a painel autenticado nem a API.
 - **UI Taste: não incluída.** A skill candidata (`Leonxlnx/taste-skill`) só funciona com os scripts Node, o navegador e os assets dela, e traz um hook `Stop` que executa comando; o pacote da Elkys só distribui texto. Para interface, use `frontend-design` (direção visual) e `product-designer` (fluxo, sistema de design, pesquisa).
-- Modelagem de banco (`relational-database-design`, `postgresql-table-design`, `database-schema-designer` e afins): ao desenhar tabela nova; a skill de banco do projeto, se houver, manda sobre elas.
+- `modelagem-de-banco`: **obrigatória** ao criar ou reestruturar tabela, em qualquer projeto (ver "Banco de dados" abaixo). As skills de modelagem de terceiros (`conceptual-modeling`, `relational-database-design`, `entity-relationship-modeling`, `data-modeling-fundamentals`, `postgresql-table-design`, `database-schema-designer`) servem às etapas dela; a skill de banco do projeto, se houver, manda no detalhe.
+
+## Banco de dados: modelagem em três níveis
+
+Nenhuma tabela nasce direto na migration. Criar tabela, coleção ou view, ou reestruturar uma que já existe, segue a skill `modelagem-de-banco`, nesta ordem e com cada etapa escrita e aprovada antes da seguinte:
+
+0. **Modelo estrutural**: relacional por padrão; dimensional, documento, chave-valor, colunar, grafo ou EAV só com motivo escrito. EAV, lista de ids no lugar de relacionamento e referência polimórfica fora de trilha são proibidos sem exceção registrada.
+1. **Conceitual**: regras de negócio, entidades e relacionamentos, sem tecnologia, aprovado pelo dono do negócio.
+2. **Lógico**: atributos, chaves primárias e estrangeiras, relacionamentos, regra de exclusão e normalização, sem SGBD específico.
+3. **Físico**: tipos, constraints, índices (toda chave estrangeira indexada), particionamento decidido, permissão e reversão no SGBD real.
+
+É sempre nível 3 (schema). O `planner` entrega as etapas antes do código e o `reviewer` bloqueia migration que cria ou reestrutura tabela sem elas. Coluna, índice ou constraint numa tabela existente atualiza o lógico e o físico no mesmo PR.
 
 ## Varredura de segurança
 
