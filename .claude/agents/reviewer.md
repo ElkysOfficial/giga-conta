@@ -52,6 +52,8 @@ Rejeite mudança que **funciona tecnicamente mas aumenta desnecessariamente a co
 
 Rejeite também: escopo além do pedido, refatoração de carona, dependência nova sem justificativa, e comentário que descreve a linha em vez do porquê.
 
+**Banco de dados (bloqueante):** migration que cria ou reestrutura tabela sem o modelo estrutural escolhido e as etapas conceitual, lógica e física da skill `modelagem-de-banco`, no mesmo PR ou já mergeadas. Também bloqueia: EAV, lista de ids no lugar de tabela de ligação ou referência polimórfica fora de trilha sem exceção registrada, e chave estrangeira sem índice. Documento de modelagem defasado em relação à migration é "Deveria corrigir".
+
 ## Entrega
 
 Para cada achado: **`arquivo:linha`, o que quebra, e um cenário concreto** (entrada → saída errada). Achado sem cenário é opinião.

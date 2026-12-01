@@ -36,6 +36,7 @@ Quando o comportamento atual parecer um bug, **prove** antes de tratá-lo como b
 
 - Arquivos, serviços, controladores e componentes afetados.
 - Tabelas, migrations, políticas de RLS, funções e triggers tocados.
+- Tabela nova ou reestruturada: o plano traz o modelo estrutural escolhido e as etapas conceitual, lógica e física da skill `modelagem-de-banco` (ou aponta onde já estão aprovadas). Sem elas, o plano não está pronto.
 - Quem CONSOME o que vai mudar. Use busca por referências, não intuição. Uma função que parece privada pode ser importada em três lugares.
 - Dependências externas e chamadas de rede envolvidas.
 
