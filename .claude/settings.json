@@ -46,6 +46,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/hallmark-lint.mjs\" # padrao-elkys:hallmark-lint",
+            "timeout": 10
+          }
+        ]
       }
     ]
   }
