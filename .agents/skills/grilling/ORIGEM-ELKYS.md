@@ -2,4 +2,4 @@
 
 - Origem: https://github.com/mattpocock/skills (`grill-me` e `grilling`), commit `abeeaf95` (hash curto, o registrado em `origem-das-terceiras.json`), licença MIT (arquivo `LICENSE` de cada pasta).
 - Cópia feita à mão, só texto: sem script, hook, download nem envio de dado.
-- O `grill-me` tem `disable-model-invocation: true` e só chama a `grilling`. A `grilling` não tem essa trava no frontmatter: a regra da Elkys (só roda quando o usuário digita `/grill-me`) está no `ccma`, que proíbe invocar a `grilling` diretamente.
+- Alteração da Elkys: o `grill-me` original tem `disable-model-invocation: true`; aqui a trava foi removida e a `description` das duas skills foi reescrita para disparar sozinha no início do projeto e diante de decisão importante em aberto. A regra está no `ccma` (seção "Grill me"), no `CLAUDE.md` do projeto e no hook `lembrar-do-cerebro`.
