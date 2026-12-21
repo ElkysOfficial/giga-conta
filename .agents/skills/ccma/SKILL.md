@@ -144,7 +144,14 @@ A skill `varredura-de-seguranca` traz os comandos exatos (Docker, versão fixada
 
 ## Grill me
 
-A skill `grill-me` (de `mattpocock/skills`, MIT) entrevista o usuário sem piedade sobre um plano ou decisão até esgotar as dúvidas, em rodadas, sem escrever arquivo. Ela só roda quando o usuário digita `/grill-me` (a skill desliga a invocação automática). **Sugira-a ao usuário no início de todo plano de nível 3**, antes de o `planner` desenhar a alteração, e sempre que ele pedir ("grill me", "me questiona", "testa meu plano"). Não a execute por conta própria nem a imponha: se o usuário recusar, siga o plano. A `grill-me` chama a skill `grilling`; **não invoque a `grilling` diretamente**, mesmo que a descrição dela pareça se aplicar.
+A skill `grill-me` (de `mattpocock/skills`, MIT) entrevista o usuário sem piedade sobre um plano ou decisão até esgotar as dúvidas, em rodadas, sem escrever arquivo. **Ela roda por conta própria**, sem esperar o usuário digitar `/grill-me`: invoque-a (ou a `grilling`, que ela chama) **antes de planejar ou escrever código** quando:
+
+- começa o desenvolvimento de um projeto ou de uma funcionalidade nova;
+- há decisão importante em aberto (arquitetura, escopo, modelo de dados, integração, segurança, custo) que você teria de assumir por conta própria;
+- o plano é de nível 3 (antes de o `planner` desenhar a alteração);
+- o usuário pede ("grill me", "me questiona", "testa meu plano").
+
+Só comece a desenvolver depois de o usuário confirmar o entendimento comum. Não a rode em tarefa trivial (typo, renomear, ajuste de uma linha, pergunta) nem quando o usuário disser para pular ("sem grill"). O hook `lembrar-do-cerebro` reforça essa regra a cada pedido de trabalho novo.
 
 ## Ferramenta externa
 
