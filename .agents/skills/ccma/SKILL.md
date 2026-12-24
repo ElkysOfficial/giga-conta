@@ -93,8 +93,32 @@ O objetivo **não é produzir mais código**. É produzir a menor alteração se
 - `varredura-de-seguranca`, `fp-check`, `security-audit`, `grill-me`: ver "Varredura de segurança" e "Grill me" abaixo.
 - `navegacao-web`, `performance-web`, `web-3d`: rota e navegação, build e performance, 3D.
 - `seo-audit` (de `coreyhaines31/marketingskills`, MIT, ver `ORIGEM-ELKYS.md`): páginas públicas e site (`elkys-website`, landing pages): indexação, canonical, título, hreflang, conteúdo. Use junto de `performance-web` (peso e Core Web Vitals) e `navegacao-web` (rotas e links), que mandam no código; a `seo-audit` só diagnostica. É leitura: nada de crawler nem tráfego contra produção sem autorização do dono e o protocolo da `varredura-de-seguranca` (seção 7). Não se aplica a painel autenticado nem a API.
-- **UI Taste: não incluída.** A skill candidata (`Leonxlnx/taste-skill`) só funciona com os scripts Node, o navegador e os assets dela, e traz um hook `Stop` que executa comando; o pacote da Elkys só distribui texto. Para interface, use `frontend-design` (direção visual) e `product-designer` (fluxo, sistema de design, pesquisa).
+- **Trabalho de UI web (obrigatório, dez/2026):** `hallmark`, `impeccable` e `design-taste-frontend` (ver "UI web, fluxo e agentes obrigatórios" abaixo). Para fluxo e pesquisa de produto continuam `frontend-design` (direção visual) e `product-designer`.
 - `modelagem-de-banco`: **obrigatória** ao criar ou reestruturar tabela, em qualquer projeto (ver "Banco de dados" abaixo). As skills de modelagem de terceiros (`conceptual-modeling`, `relational-database-design`, `entity-relationship-modeling`, `data-modeling-fundamentals`, `postgresql-table-design`, `database-schema-designer`) servem às etapas dela; a skill de banco do projeto, se houver, manda no detalhe.
+
+## UI web, fluxo e agentes obrigatórios
+
+Decisão do dono (dezembro de 2026). Valem em todo projeto web, **sem pedir licença a cada vez**; o design system do projeto (`docs/DESIGN-SYSTEM.md`) e a ordem de prioridade desta skill mandam sobre qualquer uma delas (preservar comportamento vem antes de qualquer melhoria visual). Cada pasta traz `ORIGEM-ELKYS.md` com origem, commit, licença, o que foi copiado, o que ficou de fora e a auditoria de hooks e scripts.
+
+**Em todo trabalho de UI web** (página, componente, tela, redesenho, correção visual), nesta ordem:
+
+1. `hallmark`: contra cara de IA. Rode `node .claude/skills/hallmark/scripts/sloplint.mjs <arquivo> --genre <genero>` no que escreveu; o hook `hallmark-lint` avisa sozinho nos arquivos com o carimbo Hallmark. Corrija os `FAIL`.
+2. `impeccable`: direção e revisão visual (comandos `audit`, `polish`, `typeset`, `layout`, `harden`...). Só o texto; o launcher da origem baixa binário e não entra. Detector opcional a cargo do dev: `npx impeccable detect src/`.
+3. `design-taste-frontend`: princípios de gosto (abertura clara, sem cartão-trio, brilho e roxo de IA). Só o texto; hook e scripts da origem não entram (ver `ORIGEM-ELKYS.md`).
+4. Mais as de apoio acima (`elkys-padrao-visual` se existir no projeto, `performance-web`, `navegacao-web`).
+
+**No fluxo de código** (Superpowers, só texto; em conflito a `ccma` prevalece): `brainstorming` e `writing-plans` antes de funcionalidade nova de nível 2 ou 3; `test-driven-development` ao escrever lógica (o teste que prova a alteração já é regra desta skill; TDD é a forma preferida); `systematic-debugging` ao investigar bug; `requesting-code-review` e `receiving-code-review` com o `reviewer`; `verification-before-completion` antes de dizer que terminou; `dispatching-parallel-agents` só com briefing e papéis separados (quem escreve não aprova). Nível 0 fica fora de TDD e de plano.
+
+**Agentes de terceiros** (copiados com `tools` restritas, sem auto-delegação; usar só quando o fluxo ou o dono pedir): testes, `test-automator` e `debugger`; segurança, `security-auditor-wshobson` (complementar ao `security-auditor`, não o substitui) e `threat-modeling-expert` no nível 3 antes do código; **páginas de marketing e landing**, `content-marketer`, `seo-content-planner`, `seo-content-writer`, `seo-content-auditor` e `landing-page-copywriter`, com a skill `seo-audit`. Nunca inventar dado, depoimento, estatística ou fonte.
+
+**Pendente:** o hook `Stop` e os scripts do Taste Skill e o CLI do Impeccable (baixa binário) ainda não passaram na auditoria "100% local, sem enviar dado" e não estão distribuídos; ver os `ORIGEM-ELKYS.md` e o PR que os introduziu.
+
+## Bibliotecas recomendadas (não são skills)
+
+Adote **copiando componente a componente**, sem dependência nova obrigatória no projeto; dependência nova é superfície sensível (nível 3).
+
+- **React Bits** (https://reactbits.dev, repositório DavidHDev/react-bits, licença MIT + Commons Clause: pode usar em site e produto, não pode revender o componente em si). Para animação e efeitos de UI: copie o código do componente que precisa para `src/` e ajuste aos tokens do design system. Verifique o peso (várias usam `gsap`, `three` ou `motion`; carregue por `React.lazy`), `prefers-reduced-motion` e o LCP (`performance-web`). Não instale a biblioteca inteira.
+- **Doodle Icons** (https://github.com/oreo-design/doodle-icons, MIT para os 204 ícones gratuitos; os Pro têm licença própria). Para pastilhas de ícone de traço desenhado: `npm i @oreo-design/doodle-icons` e `import { DoodleIcon } from '@oreo-design/doodle-icons'`, ou copie só os SVG de `icons/`. Prefira copiar o SVG usado (sem dependência). Uma cor só, tamanho da escala do projeto, `aria-hidden` quando decorativo.
 
 ## Banco de dados: modelagem em três níveis
 
@@ -120,10 +144,17 @@ A skill `varredura-de-seguranca` traz os comandos exatos (Docker, versão fixada
 
 ## Grill me
 
-A skill `grill-me` (de `mattpocock/skills`, MIT) entrevista o usuário sem piedade sobre um plano ou decisão até esgotar as dúvidas, em rodadas, sem escrever arquivo. Ela só roda quando o usuário digita `/grill-me` (a skill desliga a invocação automática). **Sugira-a ao usuário no início de todo plano de nível 3**, antes de o `planner` desenhar a alteração, e sempre que ele pedir ("grill me", "me questiona", "testa meu plano"). Não a execute por conta própria nem a imponha: se o usuário recusar, siga o plano. A `grill-me` chama a skill `grilling`; **não invoque a `grilling` diretamente**, mesmo que a descrição dela pareça se aplicar.
+A skill `grill-me` (de `mattpocock/skills`, MIT) entrevista o usuário sem piedade sobre um plano ou decisão até esgotar as dúvidas, em rodadas, sem escrever arquivo. **Ela roda por conta própria**, sem esperar o usuário digitar `/grill-me`: invoque-a (ou a `grilling`, que ela chama) **antes de planejar ou escrever código** quando:
+
+- começa o desenvolvimento de um projeto ou de uma funcionalidade nova;
+- há decisão importante em aberto (arquitetura, escopo, modelo de dados, integração, segurança, custo) que você teria de assumir por conta própria;
+- o plano é de nível 3 (antes de o `planner` desenhar a alteração);
+- o usuário pede ("grill me", "me questiona", "testa meu plano").
+
+Só comece a desenvolver depois de o usuário confirmar o entendimento comum. Não a rode em tarefa trivial (typo, renomear, ajuste de uma linha, pergunta) nem quando o usuário disser para pular ("sem grill"). O hook `lembrar-do-cerebro` reforça essa regra a cada pedido de trabalho novo.
 
 ## Ferramenta externa
 
 Não rode ferramenta só para constar. Fora do pacote da `varredura-de-seguranca`, use análise estática adicional quando o risco justificar, e leia o resultado com ceticismo: scanner produz falso positivo.
 
-Antes de adotar skill ou plugin de terceiro, verifique origem, manutenção recente, licença e principalmente **o que ele executa**: scripts, hooks, downloads, permissões e envio de dado para fora. Rode o SkillSpector (comando na `varredura-de-seguranca`) e leia todos os arquivos; registre origem, versão fixada e licença em `padrao-agentes/origem-das-terceiras.json`. Instalar por `npx skills`, `curl | bash` ou link encurtado é proibido: copie à mão da origem oficial.
+Antes de adotar skill ou plugin de terceiro, verifique origem, manutenção recente, licença e principalmente **o que ele executa**: scripts, hooks, downloads, permissões e envio de dado para fora. Rode o SkillSpector (comando na `varredura-de-seguranca`) e leia todos os arquivos; registre origem, versão fixada e licença em `padrao-agentes/origem-das-terceiras.json`. Instalar por `npx skills`, `curl | bash` ou link encurtado é proibido: copie à mão da origem oficial. **Hook ou script de terceiro** só entra se, auditado, for 100% local, sem rede, telemetria, upload, download em tempo de execução nem escrita fora do projeto (decisão do dono, dezembro de 2026); o que fizer qualquer disso fica de fora, com o trecho e o patch mínimo registrados no `ORIGEM-ELKYS.md`.

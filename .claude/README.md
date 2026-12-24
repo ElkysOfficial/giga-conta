@@ -73,6 +73,18 @@ atalho por cópia real e não toca em `settings.json`, `settings.local.json` nem
 
 Vêm copiadas de verdade, não por atalho, para funcionar em quem clona o repositório. Origem e licença
 ficam em `~/.claude/padrao/config.json`, e o manifesto do instalador em `~/.claude/skills-lock.json`.
+**Obrigatórias em projeto web (dez/2026, decisão do dono).** Em todo trabalho de UI: `hallmark`
+(contra cara de IA; o linter `sloplint.mjs` e o hook `hallmark-lint.mjs` rodam locais), `impeccable`
+(direção e revisão visual) e `design-taste-frontend` (princípios de gosto). No fluxo: `brainstorming`,
+`writing-plans`, `test-driven-development`, `requesting-code-review`, `receiving-code-review`,
+`verification-before-completion`, `systematic-debugging` e `dispatching-parallel-agents`
+(Superpowers, só texto). Agentes: `test-automator` e `debugger` (testes), `security-auditor-wshobson`
+e `threat-modeling-expert` (segurança), e para página de marketing `content-marketer`,
+`seo-content-auditor`, `seo-content-planner`, `seo-content-writer` e `landing-page-copywriter`. O
+`ORIGEM-ELKYS.md` de cada pasta (e `padrao-agentes/ORIGEM-AGENTES-TERCEIROS.md`) diz o que foi
+copiado, o que ficou de fora e o resultado da auditoria de hooks e scripts. React Bits e Doodle
+Icons são bibliotecas, não skills: ver a seção "Bibliotecas recomendadas" da `ccma`.
+
 Antes de adotar mais uma, verifique origem, manutenção recente, licença e principalmente **o que ela
 executa**: scripts, hooks instalados, downloads e envio de dado para fora.
 
